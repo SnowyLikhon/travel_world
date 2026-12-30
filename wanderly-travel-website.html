@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10231f">
+<title>Wanderly — Find Your Somewhere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14251f;--muted:#69756d;--cream:#f7f6f0;--lime:#d8f36a;--line:rgba(20,37,31,.12);--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1180px,calc(100% - 44px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:22px;font-weight:700;letter-spacing:-1px;display:flex;align-items:center;gap:9px}.brand-mark{width:31px;height:31px;border-radius:50% 50% 50% 8px;background:var(--lime);display:grid;place-items:center;font-size:16px;transform:rotate(-12deg)}nav{display:flex;gap:32px;font-size:13px;color:#536159}nav a:hover{color:#111}.nav-cta,.primary{border:0;background:var(--ink);color:white;border-radius:999px;padding:13px 20px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}.nav-cta:hover,.primary:hover{background:#345044;transform:translateY(-2px)}
+.hero{min-height:570px;border-radius:26px;overflow:hidden;position:relative;color:white;background:linear-gradient(90deg,rgba(8,23,19,.78),rgba(8,23,19,.12)),url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=2000&q=88') center 54%/cover;display:flex;align-items:center;padding:70px}
+.hero-content{max-width:610px}.eyebrow{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;font-weight:700;color:var(--lime);display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:25px;height:1px;background:currentColor}.hero h1{font:600 clamp(48px,7vw,82px)/.99 "Playfair Display",serif;letter-spacing:-2.8px;margin:22px 0}.hero h1 em{color:var(--lime);font-weight:500}.hero p{max-width:420px;color:rgba(255,255,255,.8);font-size:14px;line-height:1.8}.hero-actions{display:flex;align-items:center;gap:23px;margin-top:32px}.hero .primary{background:var(--lime);color:var(--ink);padding:16px 24px}.play{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600}.play span{border:1px solid #ffffff80;border-radius:50%;width:37px;height:37px;display:grid;place-items:center}
+.hero-note{position:absolute;right:30px;bottom:28px;background:#fff;color:var(--ink);padding:13px 16px;border-radius:12px;display:flex;align-items:center;gap:11px;font-size:11px}.note-icon{font-size:19px}.hero-note b{display:block;font-size:12px;margin-bottom:3px}
+.section{padding:94px 0}.section-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}.kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#7d8b7f;font-weight:700}.section h2{font:600 clamp(34px,4vw,49px)/1.1 "Playfair Display",serif;letter-spacing:-1.3px;margin:10px 0 0}.section-sub{font-size:13px;color:var(--muted);line-height:1.7;max-width:350px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0 27px}.filter{border:1px solid var(--line);background:transparent;border-radius:30px;padding:9px 16px;font-size:11px;color:#59665e;cursor:pointer}.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.destinations{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.destination{background:white;border-radius:17px;overflow:hidden;transition:.25s;cursor:pointer}.destination:hover{transform:translateY(-6px);box-shadow:0 16px 35px #1b302010}.photo{height:245px;position:relative;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.destination:hover img{transform:scale(1.05)}.tag{position:absolute;top:14px;left:14px;background:#fffdf0eF;padding:7px 11px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:.5px}.heart{position:absolute;right:14px;top:13px;border:0;background:#ffffffdf;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:17px}.heart.saved{color:#e15c50}.dest-info{padding:18px 19px 20px}.dest-line{display:flex;justify-content:space-between;gap:10px;align-items:center}.dest-info h3{font:600 23px "Playfair Display",serif;margin:0}.rating{font-size:11px;color:#68766c}.dest-info p{font-size:11px;color:#7b867e;margin:8px 0 17px}.dest-bottom{border-top:1px solid #edf0e9;padding-top:13px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#78847b}.dest-bottom b{font-size:13px;color:var(--ink)}.arrow{font-size:17px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center;background:#e9eee3;padding:55px;border-radius:24px}.feature-image{height:440px;border-radius:17px;overflow:hidden;position:relative}.feature-image img{width:100%;height:100%;object-fit:cover}.feature-stamp{position:absolute;bottom:18px;left:18px;background:var(--lime);padding:15px 17px;border-radius:12px;font-size:10px;font-weight:700;line-height:1.5}.feature-copy h2{font:600 clamp(35px,4vw,51px)/1.08 "Playfair Display",serif;letter-spacing:-1.5px;margin:14px 0 18px}.feature-copy p{font-size:13px;line-height:1.9;color:#68746b}.perks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0}.perk{display:flex;gap:10px;align-items:center;font-size:11px;font-weight:600}.perk i{font-style:normal;background:#fff;border-radius:50%;width:31px;height:31px;display:grid;place-items:center}
+.quote{padding:95px 0;text-align:center}.quote-mark{font:70px "Playfair Display",serif;color:#b9cb8c;line-height:.7}.quote blockquote{font:500 clamp(25px,3.3vw,39px)/1.35 "Playfair Display",serif;max-width:760px;margin:20px auto}.quote small{font-size:10px;letter-spacing:1.5px;color:#7c897e;text-transform:uppercase}
+.newsletter{background:var(--ink);color:white;border-radius:22px;padding:52px;display:flex;justify-content:space-between;align-items:center;gap:35px;margin-bottom:75px}.newsletter h2{font:600 35px "Playfair Display",serif;margin:8px 0}.newsletter p{font-size:12px;color:#bdc9bf}.signup{display:flex;background:#fff;border-radius:40px;padding:5px;min-width:min(390px,100%)}.signup input{border:0;outline:0;padding:0 15px;min-width:0;flex:1;border-radius:40px;font-size:11px}.signup button{background:var(--lime);color:var(--ink);border:0;border-radius:40px;padding:13px 18px;font-size:11px;font-weight:700;cursor:pointer}
+footer{padding:0 0 30px;display:flex;justify-content:space-between;align-items:center;color:#7d897f;font-size:10px}.footer-links{display:flex;gap:20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:white;padding:13px 19px;border-radius:30px;font-size:12px;transition:.25s;pointer-events:none;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){nav{display:none}.hero{padding:45px 28px;min-height:540px}.hero-note{right:14px;bottom:14px}.destinations{grid-template-columns:repeat(2,1fr)}.feature{gap:30px;padding:30px}.feature-image{height:380px}.newsletter{padding:35px;align-items:flex-start;flex-direction:column}.signup{width:100%}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1180px)}header{height:68px}.nav-cta{padding:11px 15px}.hero{min-height:570px;border-radius:18px;background-position:58% center}.hero h1{font-size:55px}.hero-note{display:none}.section{padding:68px 0}.section-top{display:block}.section-sub{margin-top:15px}.destinations{grid-template-columns:1fr}.photo{height:250px}.feature{grid-template-columns:1fr;padding:18px;gap:25px}.feature-image{height:300px}.feature-copy{padding:8px}.perks{gap:13px}.newsletter{padding:27px 20px}.newsletter h2{font-size:30px}footer{gap:15px;align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#"><span class="brand-mark">✦</span> wanderly<span style="color:#9aaa71">.</span></a>
+  <nav><a href="#destinations">Destinations</a><a href="#experience">Our approach</a><a href="#journal">Travel notes</a></nav>
+  <a class="nav-cta" href="#destinations">Explore places ↗</a>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">A little farther. A lot more alive.</div>
+    <h1>Find your<br><em>somewhere.</em></h1>
+    <p>For the curious souls, the slow mornings, and the roads that turn into stories. Your next great escape starts here.</p>
+    <div class="hero-actions"><a class="primary" href="#destinations">Discover destinations&nbsp; ↗</a><a class="play" href="#experience"><span>▶</span> Our travel philosophy</a></div>
+  </div>
+  <div class="hero-note"><span class="note-icon">🌿</span><span><b>Take the scenic route</b>Make room for the unexpected.</span></div>
+</section>
+
+<section class="section" id="destinations">
+  <div class="section-top"><div><div class="kicker">The world is waiting</div><h2>Places worth the journey.</h2></div><p class="section-sub">A handpicked collection of places that stay with you long after you've unpacked.</p></div>
+  <div class="filters" aria-label="Filter destinations">
+    <button class="filter active" data-filter="all">All places</button><button class="filter" data-filter="beach">Coast & islands</button><button class="filter" data-filter="nature">Nature escapes</button><button class="filter" data-filter="culture">Culture trips</button>
+  </div>
+  <div class="destinations">
+    <article class="destination" data-category="nature"><div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Snowy mountain peaks"><span class="tag">NATURE ESCAPE</span><button class="heart" aria-label="Save Swiss Alps">♡</button></div><div class="dest-info"><div class="dest-line"><h3>Swiss Alps</h3><span class="rating">★ 4.9</span></div><p>Switzerland · Mountain air & quiet trails</p><div class="dest-bottom"><span>BEST FOR SLOW ADVENTURES</span><b>Explore <span class="arrow">↗</span></b></div></div></article>
+    <article class="destination" data-category="beach"><div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=900&q=85" alt="Tropical beach and turquoise water"><span class="tag">ISLAND LIFE</span><button class="heart" aria-label="Save Maldives">♡</button></div><div class="dest-info"><div class="dest-line"><h3>Maldives</h3><span class="rating">★ 4.9</span></div><p>Indian Ocean · Barefoot days & blue horizons</p><div class="dest-bottom"><span>BEST FOR SWITCHING OFF</span><b>Explore <span class="arrow">↗</span></b></div></div></article>
+    <article class="destination" data-category="culture"><div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=900&q=85" alt="Barcelona architecture"><span class="tag">CITY & CULTURE</span><button class="heart" aria-label="Save Barcelona">♡</button></div><div class="dest-info"><div class="dest-line"><h3>Barcelona</h3><span class="rating">★ 4.8</span></div><p>Spain · Artful streets & late-night tapas</p><div class="dest-bottom"><span>BEST FOR CITY WANDERING</span><b>Explore <span class="arrow">↗</span></b></div></div></article>
+    <article class="destination" data-category="nature"><div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=85" alt="African savanna landscape"><span class="tag">WILD & FREE</span><button class="heart" aria-label="Save Serengeti">♡</button></div><div class="dest-info"><div class="dest-line"><h3>Serengeti</h3><span class="rating">★ 5.0</span></div><p>Tanzania · Wide skies & untamed wilderness</p><div class="dest-bottom"><span>BEST FOR BIG MOMENTS</span><b>Explore <span class="arrow">↗</span></b></div></div></article>
+    <article class="destination" data-category="culture"><div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85" alt="Traditional Kyoto street"><span class="tag">CULTURE TRIP</span><button class="heart" aria-label="Save Kyoto">♡</button></div><div class="dest-info"><div class="dest-line"><h3>Kyoto</h3><span class="rating">★ 4.9</span></div><p>Japan · Timeless temples & hidden lanes</p><div class="dest-bottom"><span>BEST FOR NEW PERSPECTIVES</span><b>Explore <span class="arrow">↗</span></b></div></div></article>
+    <article class="destination" data-category="beach"><div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85" alt="Greek island coastal village"><span class="tag">COASTAL DAYS</span><button class="heart" aria-label="Save Santorini">♡</button></div><div class="dest-info"><div class="dest-line"><h3>Santorini</h3><span class="rating">★ 4.8</span></div><p>Greece · Whitewashed views & golden sunsets</p><div class="dest-bottom"><span>BEST FOR SUNSET SEEKERS</span><b>Explore <span class="arrow">↗</span></b></div></div></article>
+  </div>
+</section>
+
+<section class="feature" id="experience">
+  <div class="feature-image"><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85" alt="Traveler looking over a mountain landscape"><div class="feature-stamp">LESS ITINERARY.<br>MORE FEELING.</div></div>
+  <div class="feature-copy"><div class="kicker">Travel, thoughtfully</div><h2>Go beyond the<br>postcard.</h2><p>We believe the best trips aren't measured in landmarks ticked off. They're found in the tiny café you almost walked past, the conversation that lasts all afternoon, and the detour that becomes the highlight.</p><div class="perks"><div class="perk"><i>✧</i> Thoughtful discovery</div><div class="perk"><i>⌁</i> Room to roam</div><div class="perk"><i>♡</i> Local-first moments</div><div class="perk"><i>☼</i> Memories over mileage</div></div><a class="primary" href="#journal">Get inspired&nbsp; ↗</a></div>
+</section>
+
+<section class="quote" id="journal"><div class="quote-mark">“</div><blockquote>We travel not to escape life, but for life not to escape us.</blockquote><small>A reminder to keep wandering</small></section>
+
+<section class="newsletter"><div><div class="kicker" style="color:var(--lime)">A postcard for your inbox</div><h2>Good places. Good stories.</h2><p>Get a little travel inspiration delivered now and then.</p></div><form class="signup" id="signup"><input type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit">Count me in ↗</button></form></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">✦</span> wanderly.</a><span>© 2026 Wanderly Studio. Made for the curious.</span><div class="footer-links"><a href="#destinations">Explore</a><a href="#experience">Our approach</a><a href="#journal">Journal</a></div></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const filters=document.querySelectorAll('.filter');
+const cards=document.querySelectorAll('.destination');
+filters.forEach(btn=>btn.addEventListener('click',()=>{
+  filters.forEach(f=>f.classList.remove('active'));btn.classList.add('active');
+  cards.forEach(card=>card.style.display=btn.dataset.filter==='all'||card.dataset.category===btn.dataset.filter?'':'none');
+}));
+document.querySelectorAll('.heart').forEach(btn=>btn.addEventListener('click',e=>{
+  e.stopPropagation();btn.classList.toggle('saved');btn.textContent=btn.classList.contains('saved')?'♥':'♡';
+  showToast(btn.classList.contains('saved')?'Added to your saved places':'Removed from saved places');
+}));
+function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+document.getElementById('signup').addEventListener('submit',e=>{e.preventDefault();showToast('You’re on the list — happy wandering!');e.target.reset()});
+</script>
+</body>
+</html>
